@@ -1,0 +1,702 @@
+Main app container
+.App {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Header section */
+.App-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.App-header h1 {
+  color: #2c3e50;
+  margin: 0;
+}
+
+/* Form styles */
+.add-todo-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.todo-input:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.add-btn {
+  padding: 10px 20px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.add-btn:hover {
+  background-color: #2980b9;
+}
+
+/* Todo list styles */
+.todo-list {
+  list-style: none;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  background-color: #f9f9f9;
+}
+
+/* Checkbox styles */
+.todo-item input[type="checkbox"] {
+  transform: scale(1.2);
+}
+
+/* Todo text styles */
+.todo-item span {
+  flex: 1;
+  font-size: 16px;
+}
+
+.todo-item span.completed {
+  text-decoration: line-through;
+  color: #7f8c8d;
+}
+
+/* Button styles */
+.delete-btn {
+  padding: 5px 10px;
+  background-color: #ffffff;
+  color: rgb(255, 0, 0);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: #e3f2fd;
+}
+
+/* Stats and messages */
+.todo-stats {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: bold;
+  color: #7f8c8d;
+}
+
+.no-todos {
+  text-align: center;
+  color: #7f8c8d;
+  font-style: italic;
+  margin: 40px 0;
+}
+
+/* // Priority Styles */
+
+.priority-badge {
+  margin: 0 10px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+}
+
+.priority-high .priority-badge {
+  background-color: #ffffff;
+  color: white;
+}
+
+.priority-medium .priority-badge {
+  background-color: #ffffff;
+  color: black;
+}
+
+.priority-low .priority-badge {
+  background-color: #ffffff;
+  color: black;
+}
+
+/* Form Styles */
+.add-todo-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.priority-select {
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  min-width: 100px;
+} */
+
+/* Search Bar Styles */
+.search-bar {
+  margin: 1rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* Filter Tabs Styles */
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  background: #f5f5f5;
+}
+
+.filter-btn.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* TodoItem Styles */
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  background: white;
+}
+
+.todo-item.completed {
+  opacity: 0.7;
+  background: #f8f9fa;
+}
+
+.todo-item.editing {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.todo-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.todo-checkbox {
+  margin: 0;
+}
+
+.todo-text {
+  flex: 1;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  transition: background-color 0.2s;
+}
+
+.todo-text:hover {
+  background-color: #f5f5f5;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #6c757d;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.edit-btn, .delete-btn {
+  background: none;
+  border: none;
+  padding: 0.25rem;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.edit-btn:hover {
+  background-color: #e3f2fd;
+}
+
+.delete-btn:hover {
+  background-color: #e3f2fd;
+}
+
+/* Edit Form Styles */
+.edit-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.edit-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 2px solid #007bff;
+  border-radius: 4px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.edit-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.save-btn, .cancel-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.save-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.save-btn:hover {
+  background-color: #218838;
+}
+
+.cancel-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background-color: #5a6268;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  padding: 0.25rem;
+  background-color: #f8d7da;
+  border-radius: 3px;
+}
+
+/* Todo List Styles */
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+/*Form Styles */
+.add-todo-container {
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.form-row {
+  margin-bottom: 1rem;
+}
+
+.form-row:last-child {
+  margin-bottom: 0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+.priority-select, .category-select, .date-input {
+  padding: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  background: white;
+  min-width: 120px;
+}
+
+.category-input-group {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.add-category-btn {
+  padding: 0.5rem 0.75rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* New Category Form */
+.new-category-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: white;
+  border-radius: 4px;
+  border: 1px solid #dee2e6;
+}
+
+.new-category-input {
+  flex: 1;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 3px;
+}
+
+.save-category-btn, .cancel-category-btn {
+  padding: 0.25rem 0.75rem;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.save-category-btn {
+  background: #28a745;
+  color: white;
+}
+
+.cancel-category-btn {
+  background: #6c757d;
+  color: white;
+}
+
+/* Controls Section */
+.controls-section {
+  margin-bottom: 1.5rem;
+}
+
+.filters-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  gap: 1rem;
+}
+
+/* Sort Controls */
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sort-controls label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+.sort-select {
+  padding: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  background: white;
+}
+
+/* Category Filter */
+.category-filter {
+  margin: 1rem 0;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.category-btn {
+  padding: 0.5rem 1rem;
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.category-btn:hover {
+  background: #f8f9fa;
+}
+
+.category-btn.active {
+  background: #17a2b8;
+  color: white;
+  border-color: #17a2b8;
+}
+
+.manage-categories-btn {
+  padding: 0.5rem 1rem;
+  background: #ffc107;
+  color: #212529;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+/* Category Management */
+.category-management {
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+
+.category-management h4 {
+  margin: 0 0 0.5rem 0;
+  color: #495057;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  background: #f8f9fa;
+  border-radius: 3px;
+}
+
+.delete-category-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*Todo Item Styles */
+.todo-item {
+  border-left: 4px solid #dee2e6;
+}
+
+.todo-item.priority-high {
+  border-left-color: #ff0000;
+}
+
+.todo-item.priority-medium {
+  border-left-color: #eeff00;
+}
+
+.todo-item.priority-low {
+  border-left-color: #000000;
+} 
+
+.todo-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.todo-main {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.priority-badge, .category-badge {
+  padding: 0.125rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.priority-badge.priority-high {
+  background: #dc3545;
+  color: white;
+}
+
+.priority-badge.priority-medium {
+  background: #ffc107;
+  color: #212529;
+}
+
+.priority-badge.priority-low {
+  background: #28a745;
+  color: white;
+} */
+
+.category-badge {
+  background: #6c757d;
+  color: white;
+}
+
+/* Due Date Styles */
+.due-date-info {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.due-date-info.overdue {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.due-date-info.due-today {
+  color: #fd7e14;
+  font-weight: bold;
+}
+
+.due-date-info.due-soon {
+  color: #ffc107;
+}
+
+.due-date-info.due-future {
+  color: #6c757d;
+}
+
+.todo-item.overdue {
+  background-color: #fff5f5;
+}
+
+.todo-item.due-today {
+  background-color: #fff8f0;
+}
+
+/* Edit Form Enhancements */
+.edit-details {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.edit-priority-select, .edit-category-select, .edit-date-input {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 3px;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+  .filters-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .category-tabs {
+    justify-content: center;
+  }
+  
+  .edit-details {
+    flex-direction: column;
+  }
+}
+
+.due-date-info {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.due-date-info.overdue {
+  background-color: #dc3545;
+  color: white;
+}
+
+.due-date-info.due-today {
+  background-color: #fd7e14;
+  color: white;
+}
+
+.due-date-info.due-soon {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.due-date-info.due-future {
+  background-color: #6c757d;
+  color: white;
+}
+
+
